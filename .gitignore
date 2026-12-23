@@ -1,4 +1,3 @@
-/bin/
-/gateway
+target/
 .env
 .idea

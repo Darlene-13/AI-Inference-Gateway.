@@ -1,11 +1,10 @@
 version: 2
 updates:
-  - package-ecosystem: gomod
-    directory: "/"
+  - package-ecosystem: maven
+    directory: /inference-gateway
     schedule:
       interval: weekly
-  - package-ecosystem:
-      directory: "/"
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
       interval: weekly
-
-
