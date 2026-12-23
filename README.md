@@ -52,7 +52,7 @@ flowchart LR
     T["Tenant<br/>a customer"] --> O["Organisation<br/>a division"] --> M["Team<br/>an app or group"] --> K["API key<br/>one service"]
 ```
 
-The tenant is the hard boundary for data, credentials and billing. Limits and budgets apply at every level, and identity comes only from the API key.
+The tenant is the hard boundary for data, credentials and billing. Limits and budgets apply at every level, and identity comes only from the API key. Tenants use their own provider keys, so each one pays for the models it uses.
 
 ## Architecture
 
@@ -139,7 +139,7 @@ Two rules matter most:
 **Multi-tenancy**
 - Tenant, organisation, team and key hierarchy with scoped roles
 - Isolated data, cache, credentials and usage
-- Platform-owned or tenant-owned provider keys
+- Tenants bring their own provider keys and pay providers directly
 - Fair sharing, so one tenant cannot slow the others
 
 **Routing and resilience**
@@ -160,7 +160,8 @@ Two rules matter most:
 **Usage and cost**
 - Input, cached input, cache write, output and reasoning tokens tracked separately
 - Versioned prices, so old requests keep the price that applied at the time
-- Provider cost and customer charge kept separately
+- Provider cost, paid by the tenant, kept separate from any service fee
+- Data ready for invoicing, which is planned for later
 - Cost recorded for every attempt, including failed and cancelled ones
 - Reconciliation against provider invoices
 
@@ -213,11 +214,11 @@ providers:
   hosted:
     dialect: anthropic
     base_url: https://api.anthropic.com
-    api_key: ${ANTHROPIC_API_KEY}
+    credential: tenant            # each tenant's own encrypted key
   google:
     dialect: gemini
     base_url: https://generativelanguage.googleapis.com
-    api_key: ${GEMINI_API_KEY}
+    credential: tenant
 
 models:
   fast:
@@ -242,7 +243,7 @@ tenants:                          # stored in PostgreSQL, shown as YAML for clar
             on_budget_exceeded: block     # or: warn, downgrade
 ```
 
-Unknown keys are rejected, all problems are reported together, and secrets come only from the environment or a secret manager.
+Unknown keys are rejected, all problems are reported together, platform secrets come only from the environment or a secret manager, and tenant provider keys are stored encrypted.
 
 ## Technology choices
 

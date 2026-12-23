@@ -11,7 +11,7 @@ Previous: [Routing and resilience](02-routing-and-resilience.md) | Next: [Usage 
 | Concurrent requests | Long streams holding capacity |
 | Money per day or month | Surprise bills |
 
-They apply at tenant, organisation, team and key level (see [Multi-tenancy](08-multi-tenancy.md)), and a request must pass **all** of them. Also track your own usage against each provider's quota, so you route away before receiving a 429.
+They apply at tenant, organisation, team and key level (see [Multi-tenancy](08-multi-tenancy.md)), and a request must pass **all** of them. Also track usage against the provider quota of each tenant's credential, so you route away before receiving a 429.
 
 ## Algorithm
 

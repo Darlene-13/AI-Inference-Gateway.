@@ -15,6 +15,8 @@ Each entry records the choice, its cost, and what would change it. When a decisi
 | 7 | Exact cache by default, semantic cache opt-in | Proposed |
 | 8 | Build rather than adopt | Accepted |
 | 9 | Multi-tenant from the first schema | Accepted |
+| 10 | Tenants bring their own provider keys | Accepted |
+| 11 | Invoicing later, metering now | Accepted |
 
 ## 1. Java 25 with virtual threads
 
@@ -88,15 +90,26 @@ LiteLLM and Envoy-based AI gateways already cover much of this. For a company th
 
 **Cost:** more setup and testing early on. A default organisation keeps small customers simple. See [Multi-tenancy](08-multi-tenancy.md).
 
+## 10. Tenants bring their own provider keys
+
+**Alternative:** use the operator's keys and resell usage.
+
+**Reasoning:** the operator avoids model costs, unpaid bills and shared provider quotas. Tenants keep their own provider terms and discounts.
+
+**Cost:** onboarding takes an extra step, the gateway must protect valuable customer secrets, and invoice reconciliation needs the tenant's cooperation. See [Provider credentials](08-multi-tenancy.md#provider-credentials).
+
+## 11. Invoicing later, metering now
+
+**Reasoning:** a fee model can be chosen later, but usage that was never recorded cannot be recovered.
+
 ## Open questions
 
 These need an answer before the phase shown:
 
 | Question | Needed by |
 |---|---|
-| Will tenants use your provider keys, their own, or both? | Phase 3 |
-| Will you invoice tenants, or only report usage? | Phase 4 |
-| Should cache hits be charged to tenants? | Phase 4 |
+| Will you offer tenants models running on your own GPUs? | Phase 3 |
+| Which fee model will invoices use? | Before invoicing |
 | What is the maximum stream duration? | Phase 1 |
 | How strict must hard budgets be during a Redis outage? | Phase 5 |
 | How long is usage data kept, and are there residency rules? | Phase 4 |

@@ -96,7 +96,7 @@ One event is written **per provider attempt**, plus one for each cache hit. A re
 | Ownership | tenant, organisation, team, key ID, user-supplied tags |
 | Routing | alias, provider, model requested, model served, reason chosen |
 | Usage | normalised categories, raw usage, `reported` or `estimated` |
-| Cost | provider cost, customer charge, currency, both price versions, cost avoided |
+| Cost | provider cost, currency, price version, cost avoided. Service fees are calculated later from the ledger |
 | Performance | time to first token, duration, tokens per second |
 | Outcome | success, error kind, cancelled, cache status |
 
@@ -148,7 +148,7 @@ Define the budget time zone, normally UTC, and assign a request to the period in
 
 ## Reconciliation
 
-Compare the ledger with provider usage reports daily, grouped by provider, model and day. Investigate differences above 1%. Common causes are missing cancelled requests, incorrect cache categories, a missed price change, and provider keys used outside the gateway. Corrections are new adjustment entries. History is never edited.
+Tenants own their provider accounts, so this needs a report they upload or read-only access they grant. Where available, compare the ledger with provider usage reports daily, grouped by provider, model and day. Investigate differences above 1%. Common causes are missing cancelled requests, incorrect cache categories, a missed price change, and provider keys used outside the gateway. Corrections are new adjustment entries. History is never edited.
 
 ## Metrics worth showing
 
