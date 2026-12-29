@@ -295,11 +295,10 @@ Tenancy comes early because it touches every table and key. Cost tracking comes 
 Requires JDK 25. The Gradle wrapper downloads the right Gradle version.
 
 ```bash
-cd inference-gateway
 ./gradlew build
 ```
 
-The Gradle project currently contains only a placeholder `Main` class.
+The Gradle project currently contains a placeholder `Main` class and the `gateway-core` module, which is just getting started.
 
 ## Documentation
 

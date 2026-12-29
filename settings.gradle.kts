@@ -1,0 +1,9 @@
+rootProject.name = "inference-gateway"
+
+dependencyResolutionManagement {
+    repositories {
+        mavenCentral()
+    }
+}
+
+include("gateway-core")

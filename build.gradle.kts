@@ -14,3 +14,10 @@ java {
 tasks.withType<JavaCompile>().configureEach {
     options.encoding = "UTF-8"
 }
+testing {
+    suites{
+        named<JvmTestSuite>("test") {
+            useJUnitJupiter()
+        }
+    }
+}
