@@ -251,7 +251,7 @@ Unknown keys are rejected, all problems are reported together, platform secrets 
 |---|---|---|
 | Language | Java 25 LTS | Virtual threads suit many long, mostly idle streams |
 | Framework | Spring Boot 4, Spring MVC | Mature ecosystem and simple blocking code |
-| Build | Maven, multi-module | Module boundaries enforced by the build |
+| Build | Gradle (Kotlin DSL), multi-module | Module boundaries enforced by the build |
 | Shared state | Redis | Fast atomic limits and budgets |
 | Configuration data | PostgreSQL | Transactions and constraints |
 | Usage events | Kafka, added at scale | Buffering and replay |
@@ -279,7 +279,7 @@ To be confirmed or revised by load tests.
 
 | Phase | Scope | Done when |
 |---|---|---|
-| 1. Walking skeleton | Maven modules, config, OpenAI format in and out, streaming, health checks | A self-hosted model streams end to end and client disconnects cancel the call |
+| 1. Walking skeleton | Gradle modules, config, OpenAI format in and out, streaming, health checks | A self-hosted model streams end to end and client disconnects cancel the call |
 | 2. Three formats | Anthropic and Gemini, in and out, with capability checks | Official SDKs pass the shared test cases |
 | 3. Tenancy | Tenants, organisations, teams, keys, roles, credentials | All isolation tests pass |
 | 4. Usage and cost | Token normalisation, versioned prices, ledger in PostgreSQL | Every attempt has a usage record |
@@ -292,14 +292,14 @@ Tenancy comes early because it touches every table and key. Cost tracking comes 
 
 ## Development
 
-Requires JDK 25 and Maven.
+Requires JDK 25. The Gradle wrapper downloads the right Gradle version.
 
 ```bash
 cd inference-gateway
-mvn verify
+./gradlew build
 ```
 
-The Maven project currently contains only a placeholder `Main` class.
+The Gradle project currently contains only a placeholder `Main` class.
 
 ## Documentation
 

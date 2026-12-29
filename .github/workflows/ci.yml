@@ -21,7 +21,9 @@ jobs:
         with:
           distribution: temurin
           java-version: "25"
-          cache: maven
-          cache-dependency-path: inference-gateway/pom.xml
+          cache: gradle
+          cache-dependency-path: |
+            inference-gateway/**/*.gradle.kts
+            inference-gateway/gradle/wrapper/gradle-wrapper.properties
       - name: Compile, test and package
-        run: mvn --batch-mode --no-transfer-progress verify
+        run: ./gradlew build --console=plain
