@@ -13,6 +13,7 @@ java {
 
 dependencies {
     api(project(":gateway-core"))
+    implementation("tools.jackson.core:jackson-databind:3.3.1")
 }
 
 tasks.withType<JavaCompile>().configureEach {
