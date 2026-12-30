@@ -4,7 +4,7 @@ A high-throughput, multi-tenant, model-agnostic gateway and router for LLM infer
 
 Applications keep using the OpenAI, Anthropic or Google Gemini API format, point it at the gateway, and ask for a **model alias** such as `fast` or `smart`. The gateway decides which hosted or self-hosted model serves the request, enforces rate limits and budgets, caches what is safe to cache, survives provider failures, and records what every request cost.
 
-> **Status: design phase.** This README and [`docs/design`](docs/design/) describe the target system.
+> **Status: early development.** This README and [`docs/design`](docs/design/) describe the target system.
 > 
 
 ## Why a gateway
