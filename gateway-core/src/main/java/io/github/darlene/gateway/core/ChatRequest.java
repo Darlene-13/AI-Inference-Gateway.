@@ -34,4 +34,8 @@ public record ChatRequest (String model,
       new LinkedHashMap<>(extensions)
     );
   }
+
+  public ChatRequest withModel(String newModel){
+    return new ChatRequest(newModel, messages, maxTokens, stream, extensions);
+  }
 }

@@ -7,3 +7,4 @@ dependencyResolutionManagement {
 }
 
 include("gateway-core")
+include("gateway-providers")
