@@ -4,8 +4,7 @@ A high-throughput, multi-tenant, model-agnostic gateway and router for LLM infer
 
 Applications keep using the OpenAI, Anthropic or Google Gemini API format, point it at the gateway, and ask for a **model alias** such as `fast` or `smart`. The gateway decides which hosted or self-hosted model serves the request, enforces rate limits and budgets, caches what is safe to cache, survives provider failures, and records what every request cost.
 
-> **Status: early development.** This README and [`docs/design`](docs/design/) describe the target system.
-> 
+> **Status: early development.** This README and [`docs/design`](docs/design/) describe the target system. See [current progress](#current-progress) for what exists today.
 
 ## Why a gateway
 
@@ -298,7 +297,16 @@ Requires JDK 25. The Gradle wrapper downloads the right Gradle version.
 ./gradlew build
 ```
 
-The Gradle project currently contains a placeholder `Main` class and the `gateway-core` module, which is just getting started.
+### Current progress
+
+Phase 1 is under way. The gateway cannot serve requests yet: there is no HTTP server, and no provider makes network calls.
+
+| Module | What exists today |
+|---|---|
+| `gateway-core` | Chat request, stream event and error types, the `Provider` interface, and a router that tries an alias's targets in order |
+| `gateway-providers` | An echo provider for testing, and a writer that turns chat requests into OpenAI-format JSON |
+
+Next in phase 1: calling an OpenAI-compatible server and streaming its response, then configuration, the HTTP API and health checks.
 
 ## Documentation
 
