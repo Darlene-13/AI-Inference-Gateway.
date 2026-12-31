@@ -1,0 +1,20 @@
+data: {"id":"chatcmpl-GHXCNNPVJCQXJ335YBNK7DWHNA","object":"chat.completion.chunk","created":1798757654,"model":"qwen2.5:0.5b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"role":"assistant","content":"Hello"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-GHXCNNPVJCQXJ335YBNK7DWHNA","object":"chat.completion.chunk","created":1798757654,"model":"qwen2.5:0.5b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":","},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-GHXCNNPVJCQXJ335YBNK7DWHNA","object":"chat.completion.chunk","created":1798757654,"model":"qwen2.5:0.5b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":" how"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-GHXCNNPVJCQXJ335YBNK7DWHNA","object":"chat.completion.chunk","created":1798757654,"model":"qwen2.5:0.5b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":" are"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-GHXCNNPVJCQXJ335YBNK7DWHNA","object":"chat.completion.chunk","created":1798757654,"model":"qwen2.5:0.5b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":" you"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-GHXCNNPVJCQXJ335YBNK7DWHNA","object":"chat.completion.chunk","created":1798757654,"model":"qwen2.5:0.5b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":" today"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-GHXCNNPVJCQXJ335YBNK7DWHNA","object":"chat.completion.chunk","created":1798757654,"model":"qwen2.5:0.5b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":"?"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-GHXCNNPVJCQXJ335YBNK7DWHNA","object":"chat.completion.chunk","created":1798757654,"model":"qwen2.5:0.5b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{},"finish_reason":"stop"}]}
+
+data: {"id":"chatcmpl-GHXCNNPVJCQXJ335YBNK7DWHNA","object":"chat.completion.chunk","created":1798757654,"model":"qwen2.5:0.5b","system_fingerprint":"fp_ollama","choices":[],"usage":{"prompt_tokens":35,"prompt_tokens_details":{"cached_tokens":0},"completion_tokens":8,"total_tokens":43},"timings":{"prompt_n":35,"prompt_ms":242,"prompt_per_token_ms":6.914285714285715,"prompt_per_second":144.62809917355372,"predicted_n":8,"predicted_ms":180,"predicted_per_token_ms":22.5,"predicted_per_second":44.44444444444444}}
+
+data: [DONE]
+
