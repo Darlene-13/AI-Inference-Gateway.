@@ -48,9 +48,7 @@ class OpenAIStreamReaderTest {
 
   @Test
   void readsARecordedOllamaReply() throws IOException {
-    try (var file = getClass().getResourceAsStream("/openai/ollama-text-reply.txt")) {
-      read(new String(file.readAllBytes(), StandardCharsets.UTF_8).split("\n"));
-    }
+    readRecording("ollama-text-reply.txt");
 
     var text =
         received.stream()
@@ -61,7 +59,51 @@ class OpenAIStreamReaderTest {
     var start = assertInstanceOf(StreamEvent.Start.class, received.getFirst());
     assertEquals("qwen2.5:0.5b", start.model());
     assertEquals("Hello, how are you today?", text);
-    assertEquals(new StreamEvent.End(FinishReason.STOP), received.getLast());
+    assertEquals(
+        List.of(new StreamEvent.Usage(35, 8), new StreamEvent.End(FinishReason.STOP)),
+        received.subList(received.size() - 2, received.size()));
+  }
+
+  @Test
+  void readsARecordedOllamaToolCall() throws IOException {
+    readRecording("ollama-tool-call-reply.txt");
+
+    assertEquals(
+        List.of(
+            new StreamEvent.ToolCallDelta(
+                0, "call_nvc4bhaf", "get_weather", "{\"city\":\"Nairobi\"}"),
+            new StreamEvent.Usage(155, 21),
+            new StreamEvent.End(FinishReason.TOOL_CALLS)),
+        received.subList(1, received.size()));
+  }
+
+  @Test
+  void readsToolCallsSentInFragments() {
+    read(
+        toolCalls(
+            """
+            {"index":0,"id":"call_1","function":{"name":"get_weather","arguments":""}},
+            {"index":1,"id":"call_2","function":{"name":"get_time","arguments":"{}"}}"""),
+        toolCalls("{\"index\":0,\"function\":{\"arguments\":\"{\\\"city\\\":\"}}"),
+        toolCalls("{\"index\":0,\"function\":{\"arguments\":\"\\\"Nairobi\\\"}\"}}"),
+        finish("tool_calls"),
+        DONE);
+
+    assertEquals(
+        List.of(
+            new StreamEvent.ToolCallDelta(0, "call_1", "get_weather", ""),
+            new StreamEvent.ToolCallDelta(1, "call_2", "get_time", "{}"),
+            new StreamEvent.ToolCallDelta(0, null, null, "{\"city\":"),
+            new StreamEvent.ToolCallDelta(0, null, null, "\"Nairobi\"}"),
+            new StreamEvent.End(FinishReason.TOOL_CALLS)),
+        received.subList(1, received.size()));
+  }
+
+  @Test
+  void ignoresNullUsage() {
+    read(HEL.replace("\"choices\"", "\"usage\":null,\"choices\""), STOP, DONE);
+
+    assertEquals(3, received.size());
   }
 
   @Test
@@ -131,11 +173,23 @@ class OpenAIStreamReaderTest {
         .read(List.of(lines).iterator());
   }
 
+  private void readRecording(String name) throws IOException {
+    try (var file = getClass().getResourceAsStream("/openai/" + name)) {
+      read(new String(file.readAllBytes(), StandardCharsets.UTF_8).split("\n"));
+    }
+  }
+
   private GatewayException readFailure(String... lines) {
     var error = assertThrows(GatewayException.class, () -> read(lines));
     assertEquals(ErrorKind.PROVIDER_ERROR, error.kind());
     assertEquals("ollama", error.provider());
     return error;
+  }
+
+  private static String toolCalls(String calls) {
+    return "data: {\"choices\":[{\"delta\":{\"tool_calls\":["
+        + calls.replace("\n", "")
+        + "]},\"finish_reason\":null}]}";
   }
 
   private static String finish(String reason) {

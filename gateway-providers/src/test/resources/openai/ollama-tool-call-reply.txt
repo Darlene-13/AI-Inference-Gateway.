@@ -1,0 +1,8 @@
+data: {"id":"chatcmpl-H7BW33XG3POUSYPZ4BRZKDFMS2","object":"chat.completion.chunk","created":1798759034,"model":"qwen2.5:0.5b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"role":"assistant","content":"","tool_calls":[{"id":"call_nvc4bhaf","index":0,"type":"function","function":{"name":"get_weather","arguments":"{\"city\":\"Nairobi\"}"}}]},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-H7BW33XG3POUSYPZ4BRZKDFMS2","object":"chat.completion.chunk","created":1798759034,"model":"qwen2.5:0.5b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{},"finish_reason":"tool_calls"}]}
+
+data: {"id":"chatcmpl-H7BW33XG3POUSYPZ4BRZKDFMS2","object":"chat.completion.chunk","created":1798759034,"model":"qwen2.5:0.5b","system_fingerprint":"fp_ollama","choices":[],"usage":{"prompt_tokens":155,"prompt_tokens_details":{"cached_tokens":0},"completion_tokens":21,"total_tokens":176},"timings":{"prompt_n":155,"prompt_ms":1070,"prompt_per_token_ms":6.903225806451613,"prompt_per_second":144.85981308411215,"predicted_n":21,"predicted_ms":522,"predicted_per_token_ms":24.857142857142858,"predicted_per_second":40.229885057471265}}
+
+data: [DONE]
+

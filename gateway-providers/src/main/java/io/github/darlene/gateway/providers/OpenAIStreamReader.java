@@ -74,6 +74,19 @@ final class OpenAIStreamReader {
     if (!reason.isEmpty()){
       finishReason = toFinishReason(reason);
     }
+
+    for (JsonNode call : choice.path("delta").path("tool_calls")){
+      readToolCall(call);
+    }
+    JsonNode usage = chunk.path("usage");
+    if (usage.isObject()){
+      sink.accept(
+        new StreamEvent.Usage(
+          usage.path("prompt_tokens").asLong(0),
+          usage.path("completion_tokens").asLong(0)
+        )
+      );
+    }
   }
 
   private JsonNode parse(String data){
@@ -102,4 +115,20 @@ final class OpenAIStreamReader {
     return new GatewayException(ErrorKind.PROVIDER_ERROR, code, message, provider, cause);
   }
 
+  private void readToolCall(JsonNode call){
+    JsonNode function = call.path("function");
+
+    sink.accept(
+      new StreamEvent.ToolCallDelta(
+        call.path("index").asInt(0),
+        textOrNull(call.path("id")),
+        textOrNull(function.path("name")),
+        text(function.path("arguments"))
+      )
+    );
+  }
+
+  private static String textOrNull(JsonNode node){
+    return node.isString()?  node.stringValue() : null;
+  }
 }
