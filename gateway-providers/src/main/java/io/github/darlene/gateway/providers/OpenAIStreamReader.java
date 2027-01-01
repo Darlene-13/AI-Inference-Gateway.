@@ -12,7 +12,7 @@ import java.io.UncheckedIOException;
 import java.util.Iterator;
 import java.util.function.Consumer;
 
-/** Turns one OpenAI streamed reply into StreamEvents. Create a new reader for each reply. */
+// Turns one OpenAI streamed reply into StreamEvents. Create a new reader for each reply. */
 final class OpenAIStreamReader {
 
   private static final String DATA_PREFIX = "data:";
@@ -54,12 +54,10 @@ final class OpenAIStreamReader {
     sink.accept(new StreamEvent.End(finishReason));
   }
 
-  /** Whether any event has been sent. After that, another provider can't take over. */
   boolean started(){
     return started;
   }
 
-  /** The next line, or null at the end of the reply. */
   private String nextLine(Iterator<String> lines){
     try{
       return lines.hasNext() ? lines.next() : null;

@@ -1,4 +1,3 @@
-# CI: on every push and pull request, GitHub builds on a clean Linux machine.
 name: CI
 
 on:

@@ -125,7 +125,6 @@ class RouterTest {
     return new GatewayException(kind, "test_failure", "Failed on purpose.");
   }
 
-  /** Records its requests, then either fails or answers with its own name. */
   private static final class FakeProvider implements Provider {
     private final String name;
     private final GatewayException failure;

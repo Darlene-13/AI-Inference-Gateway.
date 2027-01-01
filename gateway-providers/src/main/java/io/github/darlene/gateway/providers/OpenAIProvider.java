@@ -17,7 +17,6 @@ import java.time.Duration;
 import java.util.function.Consumer;
 import java.util.stream.Stream;
 
-/** Calls any server that speaks the OpenAI chat completions format, such as OpenAI or Ollama. */
 public final class OpenAIProvider implements Provider {
 
   private final String name;

@@ -178,7 +178,6 @@ class OpenAIProviderTest {
   void sendsFailedWhenTheConnectionDropsAfterTheFirstEvent() {
     serve(
         exchange -> {
-          // Promise more bytes than are sent, then drop the connection.
           exchange.sendResponseHeaders(200, 10_000);
           exchange.getResponseBody().write(HELLO.getBytes(StandardCharsets.UTF_8));
           exchange.getResponseBody().flush();
@@ -225,7 +224,7 @@ class OpenAIProviderTest {
     try {
       failure = streamFailure(provider(null));
     } finally {
-      interrupted = Thread.interrupted(); // also clears it, so other tests are not affected
+      interrupted = Thread.interrupted();
     }
 
     assertEquals(ErrorKind.CLIENT_CANCELLED, failure.kind());
