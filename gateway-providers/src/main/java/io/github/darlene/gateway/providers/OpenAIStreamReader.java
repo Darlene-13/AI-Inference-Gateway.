@@ -8,6 +8,7 @@ import tools.jackson.core.JacksonException;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.json.JsonMapper;
 
+import java.io.UncheckedIOException;
 import java.util.Iterator;
 import java.util.function.Consumer;
 
@@ -31,8 +32,8 @@ final class OpenAIStreamReader {
   }
 
   void read (Iterator<String> lines){
-    while(lines.hasNext()){
-      String line = lines.next();
+    String line;
+    while ((line = nextLine(lines)) != null){
       if (!line.startsWith(DATA_PREFIX)){
         continue;
       }
@@ -51,6 +52,20 @@ final class OpenAIStreamReader {
     }
 
     sink.accept(new StreamEvent.End(finishReason));
+  }
+
+  /** Whether any event has been sent. After that, another provider can't take over. */
+  boolean started(){
+    return started;
+  }
+
+  /** The next line, or null at the end of the reply. */
+  private String nextLine(Iterator<String> lines){
+    try{
+      return lines.hasNext() ? lines.next() : null;
+    } catch (UncheckedIOException e){
+      throw failure("provider_stream_interrupted", "The provider's reply ended early.", e);
+    }
   }
 
   private void readChunk(JsonNode chunk){
