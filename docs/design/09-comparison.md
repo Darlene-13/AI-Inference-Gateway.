@@ -2,7 +2,7 @@
 
 Previous: [Multi-tenancy](08-multi-tenancy.md) | Next: [Resources](10-resources.md)
 
-*Based on public documentation checked in December 2026. These products change quickly, so verify before relying on this page.*
+*Based on public documentation checked in December 2026 and January 2027. These products change quickly, so verify before relying on this page.*
 
 ## The honest summary
 
@@ -20,6 +20,7 @@ The opportunity is the combination: **open multi-tenancy, trustworthy cost accou
 | [Kong AI Gateway](https://developer.konghq.com/ai-gateway/) | Part of a commercial API platform | Governance, guardrails, detailed cost management | Best suited to teams adopting the Kong platform |
 | [Portkey](https://github.com/Portkey-AI/gateway) | Open-source gateway plus hosted platform | Many models, guardrails, observability | Its enterprise gateway was being merged into open source in a 2.0 pre-release |
 | [OpenRouter](https://openrouter.ai/docs/faq) | Hosted marketplace | One account for many models, nothing to run | Charges a fee on credit purchases, and traffic passes through a third party |
+| [JAiRouter](https://github.com/Lincoln-cn/JAiRouter) | Self-hosted Java and Spring Boot gateway | Closest overall: OpenAI and Anthropic formats, failover, quotas, access control, web console | Its guide to [sharing between teams](https://github.com/Lincoln-cn/JAiRouter/blob/master/docs/en/use-cases/multi-tenant-api-keys.md) uses one API key per team. It has cost reports and a reconciliation script, but [cost budgets](https://github.com/Lincoln-cn/JAiRouter/blob/master/docs/en/monitoring/cost-budget.md) only alert and never block a request |
 | [LLMRix Router](https://github.com/llmrix-inc/llmrix-router) | Java routing framework | Closest in language, usable as a library | Describes itself as a routing runtime. Study it closely |
 
 ## Where this project aims to stand out
@@ -50,6 +51,7 @@ These are design goals, not claims that every competitor lacks them. The evidenc
 | Need many providers this week | LiteLLM |
 | Do not want to run anything | OpenRouter |
 | Already invested in Envoy or Kong | Their gateway |
+| Need a working gateway on the JVM today | JAiRouter |
 | Need open multi-tenancy and auditable cost on the JVM | This project, once phases 1 to 5 are complete |
 
 ## Keeping the difference real
