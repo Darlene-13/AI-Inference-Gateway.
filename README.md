@@ -297,21 +297,44 @@ Requires JDK 25. The Gradle wrapper downloads the right Gradle version.
 ./gradlew build
 ```
 
+### Try it
+
+Needs [Ollama](https://ollama.com) running locally with a small model:
+
+```bash
+ollama pull qwen2.5:0.5b
+./gradlew :gateway-app:bootRun
+```
+
+Then, in another terminal:
+
+```bash
+curl -N http://localhost:8080/openai/v1/chat/completions \
+  -H "Content-Type: application/json" \
+  -d '{"model": "fast", "stream": true, "messages": [{"role": "user", "content": "Say hello"}]}'
+```
+
+There is no authentication yet, so do not expose the port to a network you do not trust.
+
 ### Current progress
 
-Phase 1 is under way. The gateway can stream answers from an OpenAI-compatible server, tried with Ollama, but only from Java code. The OpenAI-format HTTP API is being built: reading requests and writing streamed replies work and are tested, but there is no endpoint or runnable application yet.
+Phase 1 is under way. The gateway runs and streams answers over HTTP in the OpenAI format, tried end to end with Ollama. It has one alias, `fast`, which is set in code for now.
 
 | Module | What exists today |
 |---|---|
 | `gateway-core` | Chat request, stream event and error types, the `Provider` interface, and a router that tries an alias's targets in order |
 | `gateway-providers` | An adapter for OpenAI-compatible servers, covering streamed text, tool calls, token usage and error translation, and an echo provider for testing |
-| `gateway-http` | A reader that turns OpenAI chat requests into the core format, and a writer that turns stream events into OpenAI streaming replies. Text, tool calls and token usage are covered; images are rejected with a clear error |
+| `gateway-http` | The streaming `/openai/v1/chat/completions` endpoint, covering text, tool calls, optional token usage and OpenAI-style errors. Images and non-streaming requests are rejected with a clear error |
+| `gateway-app` | The runnable Spring Boot application, which connects the other modules and uses virtual threads |
+
+If a client disconnects, the gateway stops the provider call the next time it tries to send something.
 
 Next in phase 1:
 
-1. A streaming `/v1/chat/completions` endpoint and a runnable application, tried against Ollama
-2. Non-streaming replies
-3. Configuration, health checks, timeouts for stalled streams, and cancelling calls when a client disconnects
+1. Non-streaming replies
+2. Providers and aliases from configuration instead of code
+3. Health checks
+4. Timeouts for stalled streams, and noticing a disconnect while the provider is silent
 
 Phase 2 then starts with the Anthropic format.
 
