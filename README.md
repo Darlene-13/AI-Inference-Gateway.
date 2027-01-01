@@ -299,14 +299,14 @@ Requires JDK 25. The Gradle wrapper downloads the right Gradle version.
 
 ### Current progress
 
-Phase 1 is under way. The gateway cannot serve requests yet: there is no HTTP server, and no provider makes network calls.
+Phase 1 is under way. The gateway can stream answers from an OpenAI-compatible server, tried with Ollama, but only from Java code: there is no HTTP API yet.
 
 | Module | What exists today |
 |---|---|
 | `gateway-core` | Chat request, stream event and error types, the `Provider` interface, and a router that tries an alias's targets in order |
-| `gateway-providers` | An echo provider for testing, and a writer that turns chat requests into OpenAI-format JSON |
+| `gateway-providers` | An adapter for OpenAI-compatible servers, covering streamed text, tool calls, token usage and error translation, and an echo provider for testing |
 
-Next in phase 1: calling an OpenAI-compatible server and streaming its response, then configuration, the HTTP API and health checks.
+Next in phase 1: the OpenAI-format HTTP API, then configuration, health checks, and cancelling calls when a client disconnects.
 
 ## Documentation
 
