@@ -28,7 +28,7 @@ public final class OpenAIProvider implements Provider {
   private final JsonMapper mapper = JsonMapper.builder().build();
   private final OpenAIRequestWriter writer = new OpenAIRequestWriter(mapper);
 
-  /** The base URL includes the version, such as http://localhost:11434/v1. The key may be null. */
+  //The base URL includes the version, such as http://localhost:11434/v1. The key may be null.
   public OpenAIProvider(String name, String baseUrl, String apiKey, Duration responseTimeout, HttpClient client){
     this.name = name;
     this.endpoint = URI.create(baseUrl + "/chat/completions");
