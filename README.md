@@ -299,14 +299,21 @@ Requires JDK 25. The Gradle wrapper downloads the right Gradle version.
 
 ### Current progress
 
-Phase 1 is under way. The gateway can stream answers from an OpenAI-compatible server, tried with Ollama, but only from Java code: there is no HTTP API yet.
+Phase 1 is under way. The gateway can stream answers from an OpenAI-compatible server, tried with Ollama, but only from Java code. The OpenAI-format HTTP API is being built: reading requests and writing streamed replies work and are tested, but there is no endpoint or runnable application yet.
 
 | Module | What exists today |
 |---|---|
 | `gateway-core` | Chat request, stream event and error types, the `Provider` interface, and a router that tries an alias's targets in order |
 | `gateway-providers` | An adapter for OpenAI-compatible servers, covering streamed text, tool calls, token usage and error translation, and an echo provider for testing |
+| `gateway-http` | A reader that turns OpenAI chat requests into the core format, and a writer that turns stream events into OpenAI streaming replies. Text, tool calls and token usage are covered; images are rejected with a clear error |
 
-Next in phase 1: the OpenAI-format HTTP API, then configuration, health checks, and cancelling calls when a client disconnects.
+Next in phase 1:
+
+1. A streaming `/v1/chat/completions` endpoint and a runnable application, tried against Ollama
+2. Non-streaming replies
+3. Configuration, health checks, timeouts for stalled streams, and cancelling calls when a client disconnects
+
+Phase 2 then starts with the Anthropic format.
 
 ## Documentation
 

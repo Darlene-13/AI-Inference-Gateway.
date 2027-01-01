@@ -15,6 +15,7 @@ dependencies {
     api(project(":gateway-core"))
     implementation(platform("org.springframework.boot:spring-boot-dependencies:4.2.1"))
     implementation("org.springframework.boot:spring-boot-starter-webmvc")
+    testImplementation("org.springframework.boot:spring-boot-starter-test")
 }
 
 tasks.withType<JavaCompile>().configureEach {
